@@ -1,15 +1,30 @@
-# Lecabe SDR • 0.5.0
+# Lecabe SDR • 0.6.0
 
-Skill para prospecção regional de pequenas empresas e preparação de reuniões de consultoria em automação.
+Duas skills para prospecção regional de pequenas empresas e preparação de reuniões de consultoria em automação.
 
 [Plugins e skills de referência](REFERENCIAS.md)
 
-## Versão 0.5.0 · Agendamento por MCP
+## Versão 0.6.0 · Duas rotinas no PlugWay
 
-1. Importe **https://github.com/Lecabe-Tech-Company/lecabe-sdr** no PlugWay, publique a revisão de lecabe-sdr e habilite-a na credencial usada pela rotina. A atualização do GitHub não altera automaticamente a revisão liberada.
+| Skill | Quando usar | Configuração |
+|---|---|---|
+| [lecabe-sdr](skills/lecabe-sdr/SKILL.md) | Buscar empresas no território, validar porte e preparar abordagem | [Prompt da pesquisa](skills/lecabe-sdr/references/rotina.md) |
+| [lecabe-conversa](skills/lecabe-conversa/SKILL.md) | Responder a contatos comerciais pelo WhatsApp ou Gmail e combinar uma reunião com o consultor | [Prompt do atendimento](skills/lecabe-conversa/references/rotina.md) |
+
+Importe a raiz para obter as duas ou escolha a pasta de uma única skill. A primeira resposta pausa a cadência da prospecção. No [histórico privado](skills/lecabe-conversa/references/estado.md), registre a transferência antes de qualquer resposta automática. As credenciais e o estado das conversas ficam fora do pacote. Não há serviço em segundo plano neste repositório.
+
+### Configurar a conversa
+
+Use o prompt de atendimento com uma conexão PlugWay que tenha acesso à revisão lecabe-conversa. Habilite apenas os canais desejados, Google Calendar para horários e o armazenamento autorizado. Comece em simulação e depois revise respostas com leitura permitida. Ações externas exigem autorização e reserva transacional. Se houver apenas uma planilha, mantenha a revisão humana. A rotina de conversa não inicia contatos frios.
+
+[Pesquisa de escrita e atendimento](skills/lecabe-conversa/references/pesquisa.md) · [Exemplos](skills/lecabe-conversa/references/dialogos.md) · [26 cenários de validação](skills/lecabe-conversa/references/avaliacao.md)
+
+### Configurar a prospecção
+
+1. Importe **https://github.com/Lecabe-Tech-Company/lecabe-sdr** no PlugWay, publique as duas skills e habilite cada uma na credencial de sua rotina. Se já usa a pesquisa com versão fixada, atualize o prompt para a versão 0.6.0 junto com a revisão liberada. A atualização do GitHub não altera automaticamente a revisão liberada.
 2. Habilite Exa e um destino privado com leitura e escrita. Prepare [o histórico da campanha](skills/lecabe-sdr/references/estado.md) no Google Sheets ou CRM. Desative sobreposição de execuções.
 3. Copie [o prompt de agendamento](skills/lecabe-sdr/references/rotina.md#prompt-para-colar-no-agendador), informe campanha, região e destino privado. Garanta que o agendador forneça o ID ou horário previsto de cada disparo. Defina a frequência no seu agendador. Comece em simulação antes de autorizar gravação.
-4. Confira pelo MCP que search_skills retorna a origem esperada e read_skill mostra a versão 0.5.0. Com os mesmos skillId e revisionId, leia references/rotina.md, references/estado.md, references/pesquisa.md e references/vendas.md. O roteiro de pesquisa não autoriza envio nem agenda reuniões.
+4. Confira pelo MCP que search_skills retorna a origem esperada e read_skill mostra a versão 0.6.0. Com os mesmos skillId e revisionId, leia references/rotina.md, references/estado.md, references/pesquisa.md e references/vendas.md. O roteiro de pesquisa não autoriza envio nem agenda reuniões.
 
 Todas as instruções operacionais ficam dentro da skill. O agente pode ler os exemplos e o código opcional em Markdown. Os arquivos originais acompanham o ZIP. A rotina não depende de terminal nem de acesso ao GitHub. Histórico, permissões e agendamento ficam fora do repositório.
 
@@ -19,7 +34,7 @@ O agente retoma a pesquisa [via MCP](skills/lecabe-sdr/references/rodadas.md#ret
 
 ## PlugWay
 
-Em Skills, cole **https://github.com/Lecabe-Tech-Company/lecabe-sdr** em Importar pacote. Revise a prévia, publique lecabe-sdr e libere a revisão na credencial do agente. Habilite o Exa para pesquisa. O pacote é independente das credenciais. A credencial de envio e o calendário são opcionais, configurados separadamente.
+Em Skills, cole **https://github.com/Lecabe-Tech-Company/lecabe-sdr** em Importar pacote. Revise a prévia, publique as skills desejadas e libere as revisões nas credenciais correspondentes. Habilite o Exa para pesquisa. O pacote é independente das credenciais. A credencial de envio e o calendário são opcionais, configurados separadamente.
 
 ## Primeiro uso
 
