@@ -1,10 +1,19 @@
-# Lecabe SDR • 0.4.1
+# Lecabe SDR • 0.5.0
 
 Skill para prospecção regional de pequenas empresas e preparação de reuniões de consultoria em automação.
 
 [Plugins e skills de referência](REFERENCIAS.md)
 
-## Versão 0.4.1
+## Versão 0.5.0 · Agendamento por MCP
+
+1. Importe **https://github.com/Lecabe-Tech-Company/lecabe-sdr** no PlugWay, publique a revisão de lecabe-sdr e habilite-a na credencial usada pela rotina. A atualização do GitHub não altera automaticamente a revisão liberada.
+2. Habilite Exa e um destino privado com leitura e escrita. Prepare [o histórico da campanha](skills/lecabe-sdr/references/estado.md) no Google Sheets ou CRM. Desative sobreposição de execuções.
+3. Copie [o prompt de agendamento](skills/lecabe-sdr/references/rotina.md#prompt-para-colar-no-agendador), informe campanha, região e destino privado. Garanta que o agendador forneça o ID ou horário previsto de cada disparo. Defina a frequência no seu agendador. Comece em simulação antes de autorizar gravação.
+4. Confira pelo MCP que search_skills retorna a origem esperada e read_skill mostra a versão 0.5.0. Com os mesmos skillId e revisionId, leia references/rotina.md, references/estado.md, references/pesquisa.md e references/vendas.md. O roteiro de pesquisa não autoriza envio nem agenda reuniões.
+
+Todas as instruções operacionais ficam dentro da skill. O agente pode ler os exemplos e o código opcional em Markdown. Os arquivos originais acompanham o ZIP. A rotina não depende de terminal nem de acesso ao GitHub. Histórico, permissões e agendamento ficam fora do repositório.
+
+## Histórico da versão 0.4.1
 
 O agente retoma a pesquisa [via MCP](skills/lecabe-sdr/references/rodadas.md#retomada-via-mcp) e distingue atualização do GitHub de publicação no catálogo. No modo local, a oposição de uma empresa persiste entre rodadas da mesma campanha e retira pistas da fila. Antes de retomar campanhas antigas, importe com seed os bloqueios do CRM marcados com suppressed. Continue consultando o CRM para bloqueios globais e conversas ativas.
 
