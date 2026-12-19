@@ -1,0 +1,14 @@
+[
+  {
+    "name": "Exemplo fictício de embalagens",
+    "city": "Jundiaí/SP",
+    "size": {"min": 11, "max": 50, "scope": "company", "source": "https://example.org/equipe"},
+    "site": "https://example.org/contato",
+    "email": "contato@example.org",
+    "observed": "Produz embalagens sob medida.",
+    "question": "Como vocês conferem as medidas antes de enviar uma cotação?",
+    "checkedAt": "2026-12-19",
+    "localDecision": "unknown",
+    "enterpriseGroup": false
+  }
+]
