@@ -3,6 +3,8 @@ import { pathToFileURL } from 'node:url';
 import { randomUUID } from 'node:crypto';
 import { configure, qualify, host } from './sdr.mjs';
 
+import { enqueue, pickReview, coverage, rank } from './research.mjs';
+
 const topics = ['usinagem e ferramentaria','administração de condomínios','segurança do trabalho',
   'laboratório de calibração','distribuidora de alimentos','instalação e manutenção de ar condicionado',
   'embalagens e etiquetas','locação de máquinas','escritório contábil','fretes e coletas',
@@ -31,7 +33,10 @@ function identities(c) {
 }
 export function seed(state, records) {
   if(!Array.isArray(records)) throw Error('Histórico deve ser uma lista.');
-  state.seen=[...new Set([...state.seen,...records.flatMap(identities)])];
+  const known=new Set([...state.seen,...records.flatMap(identities)]);
+  state.seen=[...known];
+  state.queue=(state.queue??[]).filter(item=>!known.has('domain:'+host(item.site)));
+  if(state.pending?.strategy==='verify' && known.has('domain:'+host(state.pending.site))) state.pending=null;
 }
 export function matrix(input) {
   const cfg=configure(input);
@@ -63,8 +68,15 @@ export function next(input,state,now=Date.now()) {
   const prior=new Map(state.history.map(h=>[h.key,h]));
   const due=t=>prior.get(t.key)?.retryAt ?? 0;
   const ready=grid.filter(t=>due(t)<=now);
-  if(!ready.length) return {wait:'coverage',until:new Date(Math.min(...grid.map(due))).toISOString()};
-  const recent=state.history.slice(-2);
+  const candidate=pickReview(state,grid,now,ready.length>0);
+  if(candidate) {
+    state.pending={...candidate,id:randomUUID(),scope,number:state.history.length+1,
+      strategy:'verify',remaining:ready.length,query:candidate.name,
+      fetch:{urls:[candidate.site]}};
+    return state.pending;
+  }
+  if(!ready.length) return {wait:'coverage',until:new Date(Math.min(...grid.map(due),...(state.queue??[]).filter(x=>x.retryAt>now && grid.some(t=>t.city===x.city&&t.topic===x.topic)).map(x=>x.retryAt))).toISOString()};
+  const recent=state.history.filter(h=>h.strategy!=='verify'&&h.status==='done').slice(-2);
   const cost=t=>(prior.has(t.key)?100:0)+
     (state.dry>=2 ? recent.reduce((n,h)=>n+Number(h.source===t.source)*4+Number(h.topic===t.topic)*2,0):0);
   ready.sort((a,b)=>cost(a)-cost(b)||due(a)-due(b));
@@ -81,8 +93,13 @@ export function record(input,state,batch,now=Date.now()) {
   if(!task || batch.id!==task.id || task.scope!==JSON.stringify(configure(input)))
     throw Error('Rodada incorreta, concluída ou campanha alterada.');
   const {key,id,topic,city,source,query}=task;
-  const row={key,id,topic,city,source,query,at:now};
+  const checking=task.strategy==='verify';
+  const row={key,id,topic,city,source,query,at:now,strategy:task.strategy};
   if(batch.error) {
+    if(checking) {
+      const item=state.queue.find(x=>x.key===key);
+      if(item) item.retryAt=now+3600000;
+    }
     state.errors++;
     Object.assign(row,{status:'error',retryAt:now+3600000});
     state.history.push(row);state.pending=null;
@@ -91,21 +108,33 @@ export function record(input,state,batch,now=Date.now()) {
   if(!Array.isArray(batch.companies) || !Array.isArray(batch.urls) ||
      !batch.urls.every(u=>host(u)) || (batch.companies.length && !batch.urls.length) ||
      (!batch.urls.length && batch.empty!==true)) throw Error('Registre URLs consultadas e empresas ou confirme uma busca vazia.');
+  if(checking) {
+    const reasons=['not_local','unverified','closed','duplicate','not_company','out_of_scope'];
+    if(!batch.urls.includes(task.site) || batch.companies.length>1 ||
+      (batch.companies.length ? host(batch.companies[0].site)!==host(task.site) : !reasons.includes(batch.disposition)))
+      throw Error('Confira o domínio reservado ou informe o motivo para descartar a pista.');
+    row.disposition=batch.companies.length?'checked':batch.disposition;
+  }
   const result=qualify({...input,cities:[city]},batch.companies);
   const known=new Set(state.seen);
   const added=[],duplicates=[],unreachable=[];
-  for(const c of [...result.priority,...result.secondary]) {
+  const ranked=group=>group.map(c=>({...c,research:rank(c,now)}))
+    .sort((a,b)=>b.research.points-a.research.points);
+  for(const c of [...ranked(result.priority),...ranked(result.secondary)]) {
     const ids=identities(c);
     if(ids.some(x=>known.has(x))) {duplicates.push(c.name);continue;}
-    if(!(/^\S+@[^@\s]+\.\w+$/.test(c.email||'') || (c.phone||'').replace(/\D/g,'').length>=10 || host(c.contactPage))){
+    if(!c.research.channels.length){
       unreachable.push(c.name);continue;
     }
     ids.forEach(x=>known.add(x));
     added.push(c);
   }
+  const queue=enqueue(task,batch,state,known,now);
+  row.deferred=queue.filter(t=>t.origin===task.id).length;
+  state.queue=queue;
   state.seen=[...known];
   state.errors=0;
-  state.dry=added.length?0:state.dry+1;
+  if(!checking) state.dry=added.length?0:state.dry+1;
   Object.assign(row,{status:'done',urls:[...new Set(batch.urls)],inspected:batch.companies.length,
     added:added.map(c=>c.name),duplicates,missingContact:unreachable,
     review:result.review.map(c=>[c.name,c.reason]),excluded:result.excluded.map(c=>[c.name,c.reason]),
@@ -129,7 +158,7 @@ function main() {
     if(action==='seed'){seed(state,read(source));output={identities:state.seen.length};}
     if(action==='next') output=next(cfg,state);
     if(action==='record') output=record(cfg,state,read(source));
-    if(action==='status') output={finished:state.history.length,dry:state.dry,errors:state.errors,
+    if(action==='status') output={...coverage(state),finished:state.history.length,dry:state.dry,errors:state.errors,
       pending:state.pending,totalQueries:matrix(cfg).length,recent:state.history.slice(-3)};
     if(action!=='status'){
       const tmp=file+'.'+randomUUID()+'.tmp';

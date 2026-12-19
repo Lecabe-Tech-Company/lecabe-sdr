@@ -50,3 +50,33 @@ Quando a busca retornar zero resultados com sucesso, use o id real, listas urls 
 - Próxima consulta em espera → registrar until, informar quantas combinações foram executadas e agendar retomada somente onde já houver executor autorizado. Propor nova especialidade ou fonte local. Não ampliar municípios nem o teto de colaboradores.
 
 O inventário padrão contém 16 especialidades e oito estratégias por cidade. Produção local usa um arquivo por campanha, um executor e gravação atômica. Não execute dois clientes sobre cópias do mesmo estado. Um processo interrompido durante gravação pode deixar um arquivo .lock. Confirme que o processo terminou e confira o arquivo antes de retirar um bloqueio. Use CRM compartilhado com reserva transacional se houver múltiplos executores.
+
+## Retomada e prioridades na versão 0.3
+
+O estado anterior continua válido. Não rode init sobre uma campanha ativa. Cada next pode devolver uma busca (campo exa) ou uma verificação (strategy igual a verify e campo fetch). Ambas consomem uma rodada do limite do ciclo. O utilitário não executa pesquisa externa.
+
+1. Em uma descoberta, inclua em urls as páginas realmente consultadas e os resultados selecionados. Em deferred, guarde até dez empresas com nome e site oficial identificados que não couberam na verificação. Não enfileire diretórios, agregadores ou qualquer link arbitrário. O domínio é usado para deduplicar. Não use páginas internas, links com login, tokens ou parâmetros.
+2. Quando next retornar verify, confirme que é uma página institucional pública. Use exa.web_fetch_exa via PlugWay com fetch e confira também outra fonte. Registre em urls o endereço exato da pista e demais fontes. Em companies inclua uma empresa do mesmo domínio ou uma lista vazia com disposition igual a not_local, unverified, closed, duplicate, not_company ou out_of_scope. Se a fonte falhou, registre error em vez de descarte. Não use deferred dentro de verify.
+3. A fila alterna com descobertas e preserva o desvio de estratégia depois de duas buscas sem novos. Se o agente não dispõe de terminal, reproduza a fila no registro privado com nome, site, origem, setor, município, estado e última tentativa. Não transforme todos os resultados históricos em pistas automaticamente.
+4. status separa pesquisas, verificações, fichas analisadas, novas, duplicadas, sem contato e erros por origem. A origem é a estratégia de descoberta inicial. Não confunda essas contagens com mensagens enviadas ou reuniões. Registre no CRM a data de contato e o resultado real.
+5. O campo research é uma ajuda para ordenar a pesquisa. Dentro de cada faixa, conte um ponto para cada evidência abaixo. Os pontos não estimam orçamento ou probabilidade de compra. Uma ficha sem pontos continua elegível se cumprir os demais critérios. O agente deve ler e validar as fontes. O código confere presença, formato e datas, sem atestar o teor das páginas.
+
+| Evidência opcional | Campos |
+|---|---|
+| Decisão local confirmada | localDecision igual a yes e decisionSource com URL |
+| Evento pertinente dos últimos 90 dias | signal com fact, date em AAAA-MM-DD e source com URL |
+| Área ou cargo publicado | buyerRole e roleSource com URL |
+| Canal de contato documentado | email, phone ou contactPage e contactSource com URL |
+
+Reconfira todas as fichas com research.recheck verdadeiro, inclusive as que permaneceram mais de sete dias na fila antes de uma eventual abordagem. Registre a verificação com checkedAt atualizado na ficha privada e preserve o estágio de venda. Um canal publicado não é consentimento de envio.
+
+Exemplo de lote com uma pista. Substitua id, nome e URL. O domínio abaixo é fictício.
+
+```json
+{
+  "id": "ID_DA_RODADA",
+  "urls": ["https://example.org/contato"],
+  "companies": [],
+  "deferred": [{"name": "Oficina fictícia", "site": "https://example.org/contato"}]
+}
+```

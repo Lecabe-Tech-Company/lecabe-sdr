@@ -1,4 +1,4 @@
-# Lecabe SDR • 0.2.0
+# Lecabe SDR • 0.3.0
 
 Skill para prospecção regional de pequenas empresas e preparação de reuniões de consultoria em automação.
 
@@ -13,3 +13,9 @@ Em Skills, cole **https://github.com/Lecabe-Tech-Company/lecabe-sdr** em Importa
 [Instruções](skills/lecabe-sdr/SKILL.md) · [Rodadas e persistência](skills/lecabe-sdr/references/rodadas.md)
 
 Os scripts usam Node.js 20 ou mais recente sem dependências. A partir de skills/lecabe-sdr, use scripts/rounds.mjs com um arquivo de estado persistente por campanha. Sem terminal, o agente precisa de um registro persistente autorizado para manter continuidade. A skill exige um executor ou agendador externo para atuar continuamente. Não grava contatos neste repositório e não envia mensagens por conta própria.
+
+## Novidades da versão 0.3.0
+
+A pesquisa alterna descoberta e verificação de pistas salvas, mostra resultados por fonte e ordena empresas por evidências dentro da faixa de tamanho. O histórico da versão 0.2 é aceito sem reiniciar a campanha. A fila começa a ser preenchida quando o agente registra deferred nas novas rodadas.
+
+[Abordagem comercial](skills/lecabe-sdr/references/vendas.md) · [11 referências analisadas](skills/lecabe-sdr/references/fontes.md)
