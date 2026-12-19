@@ -4,6 +4,8 @@ Contratos conferidos no MCP em 19/12/2026. Inspecione novamente list_mcp_tools c
 
 ## WhatsApp via Zernio
 
+Leia [a verificação de modelos](whatsapp.md) antes de enviar. O exemplo de texto livre abaixo só se aplica a respostas dentro da janela aberta pelo cliente. A primeira mensagem comercial da empresa exige modelo previamente configurado no Zernio e aprovado pela Meta. A abertura pertence exclusivamente à prospecção autorizada.
+
 1. Confira zernio.accounts_list com platform igual a whatsapp e localize a conta configurada por ID, inclusive em páginas posteriores. Ausência ou ambiguidade bloqueia o canal. A existência da ferramenta não comprova que a conta está conectada.
 2. Em messages_list_inbox_conversations use platform whatsapp, account_id e, quando aplicável, updated_since e cursor. Não restrinja a não lidas. Confira conversation_id, plataforma e contato no resultado. Para cada conversa autorizada use messages_get_inbox_conversation_messages com conversation_id, account_id, sort_order asc e cursor até obter o turno completo mais recente. Diferencie mensagens recebidas, saídas próprias e intervenção humana.
 3. Verifique a origem e a permissão de contato para aquela finalidade. Responda a pedidos recebidos no escopo solicitado. Prospecção por telefone publicado, troca automática de canal ou retomada sem permissão não fazem parte desta rotina. Confira disponibilidade de atendimento humano rápido e claro.

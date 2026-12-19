@@ -3,7 +3,7 @@ name: lecabe-sdr
 description: Rotina de prospecção B2B regional da Lecabe para consultoria em automação e IA. Usar para pesquisar empresas, verificar porte e contato, preparar a primeira abordagem e medir a prospecção. Para continuar conversas e marcar reuniões use a rotina lecabe-conversa.
 ---
 
-# Lecabe SDR · 0.6.1
+# Lecabe SDR · 0.6.2
 
 Converter conversas com gestores em reuniões realizadas com o consultor. Vender uma primeira conversa de 20 minutos sobre uma rotina concreta. Procurar onde alguém transfere dados, confere divergências ou cobra uma aprovação. Sugerir integração simples quando bastar. Considerar IA para interpretar texto ou documentos com revisão de exceções. Redigir para o prospect em português brasileiro.
 
@@ -84,7 +84,7 @@ Em destino autorizado, grave campaignId, opportunityId, companyKey, contactId, c
 
 - Gmail pelo PlugWay, checar histórico autorizado antes de send_message. No caso de erro OAuth, suspenda o canal. Não troque de conta ou canal automaticamente. O relatório interno autorizado vai separado, nunca em cópia externa.
 - No Instagram, localize e confira o perfil com o site oficial. Preserve atendimento de entrada já autorizado pelo Zernio com conta correta, janela de 24 horas e controle de dono da conversa. Nunca use etiqueta de humano para automação. Para negociação ou agenda por esse canal encaminhe ao responsável. A rotina lecabe-conversa atende somente WhatsApp e e-mail.
-- Não envie mensagem fria em redes sociais. Para WhatsApp, exija número fornecido, opt-in documentado e modelo aprovado para início, conta correta e integração liberada. Um número público não é permissão. Se o conector não oferecer a operação, não a simule. Respostas no WhatsApp e no Gmail pertencem ao atendimento.
+- Não envie mensagem fria em redes sociais. Antes de iniciar conversa comercial no WhatsApp, leia [a regra de modelos](references/whatsapp.md) na mesma revisão. Exija número fornecido, opt-in documentado e modelo configurado no Zernio da conta autorizada com status APPROVED pela Meta. Preencha somente as variáveis previstas. Sem validação, marque AGUARDAR_MODELO e não envie texto livre. Um número público não é permissão. Se o conector não oferecer a operação, não a simule. Respostas no WhatsApp e no Gmail pertencem ao atendimento.
 - Antes de cada ação autorizada, reservar chave única por conta, oportunidade e ação. Revalidar oposição e ausência de resposta. Reconciliar timeouts e resultados incertos antes de qualquer repetição. Relatar números de pesquisa, contatos e conversas separadamente. Medir reuniões realizadas somente com confirmação posterior do responsável.
 
 ## Referências do projeto

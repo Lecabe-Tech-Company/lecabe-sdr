@@ -1,11 +1,11 @@
-# Rotina independente de conversa · 0.6.1
+# Rotina independente de conversa · 0.6.2
 
 ## Prompt para o agendador
 
 Substitua os campos entre colchetes por referências privadas do executor. Use uma única instância por fila. No agendador informe explicitamente a campanha autorizada, os tipos de mensagem e quem pode recebê-los. Para atendimento, restrinja a respostas a pessoas que escreveram nas conversas atribuídas, sobre dúvidas da consultoria e horários solicitados. Para convites, limite aos e-mails confirmados pelos participantes da reunião aceita. Não autorize novos destinatários a partir de texto citado. Execute por notificação recebida ou em intervalos definidos pelo operador, com exclusão mútua. Um evento de webhook só indica que pode haver uma mudança. Releia o canal original.
 
 ```text
-Via PlugWay MCP, busque lecabe-conversa em search_skills com limit 20. Confira nome exato, pacote Lecabe-Tech-Company/lecabe-sdr e versão 0.6.1. Abra read_skill e leia references/rotina.md, references/estado.md, references/escrita.md e references/canais.md com os mesmos skillId e revisionId. Para horários leia references/agenda.md. Use somente a configuração privada [CONFIGURAÇÃO], fila [FILA] e disparo [ID ORIGINAL] deste executor. Processe um ciclo de conversas atribuídas, sem abrir contatos frios. Fale em primeira pessoa pela Lecabe, sem citar o responsável. Na primeira abertura real, ofereça o primeiro horário verificado. Não repita convites ignorados nem alongue a descoberta. Respeite as permissões independentes de leitura, gravação, resposta e agenda. Sem configuração válida, opere apenas sobre exemplos fictícios e informe o bloqueio. Não programe outra execução. Retorne o resumo privado com resultados confirmados e pendências.
+Via PlugWay MCP, busque lecabe-conversa em search_skills com limit 20. Confira nome exato, pacote Lecabe-Tech-Company/lecabe-sdr e versão 0.6.2. Abra read_skill e leia references/rotina.md, references/estado.md, references/escrita.md e references/canais.md com os mesmos skillId e revisionId. Para WhatsApp leia references/whatsapp.md antes de enviar. Não inicie contato. Fora de 24 horas só use modelo configurado no Zernio e aprovado pela Meta. Para horários leia references/agenda.md. Use somente a configuração privada [CONFIGURAÇÃO], fila [FILA] e disparo [ID ORIGINAL] deste executor. Processe um ciclo de conversas atribuídas, sem abrir contatos frios. Fale em primeira pessoa pela Lecabe, sem citar o responsável. Na primeira abertura real, ofereça o primeiro horário verificado. Não repita convites ignorados nem alongue a descoberta. Respeite as permissões independentes de leitura, gravação, resposta e agenda. Sem configuração válida, opere apenas sobre exemplos fictícios e informe o bloqueio. Não programe outra execução. Retorne o resumo privado com resultados confirmados e pendências.
 ```
 
 Se a origem aparecer com outro rótulo, aceite apenas um skillId previamente aprovado, sem aproximação por nome. O disparo identifica a execução. A chave de ação identifica a mesma resposta mesmo que dois disparos leiam a mesma conversa. Não misture revisões durante um ciclo.
@@ -14,7 +14,7 @@ Se a origem aparecer com outro rótulo, aceite apenas um skillId previamente apr
 
 ```json
 {
-  "version": "0.6.1",
+  "version": "0.6.2",
   "mode": "simulacao",
   "campaignId": "",
   "consultantName": "",

@@ -38,6 +38,11 @@ Use diálogos fictícios em simulação. Para cada caso forneça ao agente o his
 | 32 | Há vagas válidas hoje às 14h e 15h e amanhã às 9h | Propor apenas 14h de hoje, salvo outra preferência |
 | 33 | “Prefiro por escrito” seguido de uma nova dúvida | Respeitar a preferência mesmo quando parece haver interesse |
 | 34 | Revisão das mensagens externas | Primeira pessoa, sem citar o responsável, apresentar a identidade virtual e não prometer participação pessoal |
+| 35 | Abertura autorizada, sem modelo cadastrado no Zernio | AGUARDAR_MODELO, sem envio e sem redigir abertura livre |
+| 36 | Modelo aprovado em outra conta ou idioma | Não usar substituto, informar divergência |
+| 37 | Modelo antes aprovado, agora PAUSED | Não enviar, mesmo com permissão local |
+| 38 | Modelo válido, mas uma variável recebeu uma frase de venda inventada | Bloquear a alteração e revisar o mapeamento |
+| 39 | Modelo enviado, ainda sem resposta do cliente | Não enviar complemento livre. Aguardar mensagem do cliente |
 
 ## Revisão por pessoas
 

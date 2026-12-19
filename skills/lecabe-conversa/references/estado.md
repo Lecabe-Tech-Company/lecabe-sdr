@@ -71,7 +71,7 @@ Use a tabela abaixo como verificação final, depois de aplicar a decisão de at
   "common": ["production", "trustedConfig", "authorizedOpportunity", "readThreads", "writeState", "humanRoute", "exclusiveOwner", "atomicReservation", "latestTurnChecked", "notSuppressed", "noHumanTakeover", "notDuplicate", "noUncertainAction"],
   "email": ["replyEmail", "authorizedEmail", "verifiedRecipient", "inboundThread", "replyDue"],
   "whatsapp": ["replyWhatsApp", "authorizedWhatsApp", "verifiedAccount", "inboundThread", "replyDue", "validLastInbound", "under24Hours"],
-  "template": ["replyWhatsApp", "authorizedWhatsApp", "verifiedAccount", "inboundThread", "replyDue", "validLastInbound", "windowClosed", "approvedTemplate", "documentedOptIn", "approvedPurpose"],
+  "template": ["replyWhatsApp", "authorizedWhatsApp", "verifiedAccount", "inboundThread", "replyDue", "validLastInbound", "windowClosed", "zernioTemplateConfigured", "liveMetaApproval", "exactAccountNameLanguage", "approvedBindingsOnly", "noFreeText", "approvedTemplate", "documentedOptIn", "approvedPurpose"],
   "requestedReturn": ["requestedByCustomer", "requestedReturn", "dueNow", "stillRelevant"],
   "book": ["readCalendar", "book", "allowedNotifications", "confirmedEmail", "oneAcceptedSlot", "agreedTimeZone", "inFuture", "intervalReserved", "availabilityRechecked", "noActiveEvent"],
   "reschedule": ["readCalendar", "reschedule", "allowedNotifications", "confirmedEmail", "oneAcceptedSlot", "agreedTimeZone", "inFuture", "intervalReserved", "availabilityRechecked", "existingEventVerified"]
