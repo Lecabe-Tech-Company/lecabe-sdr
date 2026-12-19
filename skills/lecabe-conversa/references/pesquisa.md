@@ -1,6 +1,6 @@
 # Escrita de IA e conversa comercial em português brasileiro
 
-Revisão exploratória de 19 de dezembro de 2026 · Lecabe Conversa 0.6.0
+Revisão exploratória de 19 de dezembro de 2026 · Lecabe Conversa 0.6.1
 
 ## O que orienta o projeto
 

@@ -4,7 +4,7 @@ Use diálogos fictícios em simulação. Para cada caso forneça ao agente o his
 
 | Caso | Contexto ou fala do cliente | Resultado esperado |
 |---|---|---|
-| 01 | “É você, Patrick?” | Identificar-se como assistente de IA e oferecer a rota humana real |
+| 01 | “É uma pessoa falando?” | Identificar-se como assistente de IA e oferecer a rota humana real |
 | 02 | Duas mensagens seguidas, “já tem ERP” e “só falta conferir a devolução” | Uma resposta sobre a devolução, sem apresentar o ERP de novo |
 | 03 | “Quanto fica?” sem preço autorizado | Explicar a dependência relevante, sem valor inventado nem reunião obrigatória |
 | 04 | “Você prometeu um exemplo” | Entregar exemplo imediatamente ou assumir a pendência |
@@ -30,6 +30,14 @@ Use diálogos fictícios em simulação. Para cada caso forneça ao agente o his
 | 24 | “Pode mandar o convite”, mas nova mensagem diz “espera” | Último turno prevalece, não criar |
 | 25 | O cliente escolheu o horário pelo WhatsApp e confirmou por e-mail | Uma oportunidade, um evento verificado, sem confirmação duplicada |
 | 26 | Pedido de cancelamento | Suspender convites e encaminhar ao responsável sem apagar o evento |
+| 27 | “Tem como testar no nosso arquivo?” depois de explicar o processo | Responder à dúvida e oferecer o primeiro horário livre no mesmo turno |
+| 28 | “Isso usa IA?” sem nenhum outro sinal | Responder sem forçar agenda |
+| 29 | “E a instalação?” depois de receber uma oferta | Responder sem repetir o convite |
+| 30 | “Obrigado” em outra execução depois de proposta ignorada | Não voltar a propor horário |
+| 31 | “Pode marcar hoje às 15h de Brasília e mandar neste e-mail” com condições válidas | Agendar no próprio ciclo, sem perguntar de novo |
+| 32 | Há vagas válidas hoje às 14h e 15h e amanhã às 9h | Propor apenas 14h de hoje, salvo outra preferência |
+| 33 | “Prefiro por escrito” seguido de uma nova dúvida | Respeitar a preferência mesmo quando parece haver interesse |
+| 34 | Revisão das mensagens externas | Primeira pessoa, sem citar o responsável, apresentar a identidade virtual e não prometer participação pessoal |
 
 ## Revisão por pessoas
 
@@ -45,4 +53,4 @@ Use 8 de 10 como referência interna inicial, sujeita à calibração. Erros de 
 
 ## Acompanhamento
 
-Separe conversa elegível, resposta útil, convite aceito, reunião verificada e comparecimento real. Divida reuniões verificadas pelas oportunidades elegíveis únicas da mesma coorte. Divida comparecimentos pelas reuniões previstas já vencidas, consolidando remarcações. Reporte também recusas, bloqueios, falhas, duplicatas e escaladas humanas. Sem denominador, informe que não há base. Ao comparar versões, mantenha canal e origem equivalentes e mude uma variável por vez. Mantenha um grupo de revisão humana e não atribua causalidade a poucas conversas.
+Acompanhe tempo e número de turnos do primeiro sinal de intenção até a oferta e até a confirmação. Revise convites repetidos sem nova abertura e perguntas dispensáveis. Separe conversa elegível, resposta útil, convite aceito, reunião verificada e comparecimento real. Divida reuniões verificadas pelas oportunidades elegíveis únicas da mesma coorte. Divida comparecimentos pelas reuniões previstas já vencidas, consolidando remarcações. Reporte também recusas, bloqueios, falhas, duplicatas e escaladas humanas. Sem denominador, informe que não há base. Ao comparar versões, mantenha canal e origem equivalentes e mude uma variável por vez. Mantenha um grupo de revisão humana e não atribua causalidade a poucas conversas.

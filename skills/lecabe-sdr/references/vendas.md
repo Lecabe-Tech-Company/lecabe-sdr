@@ -20,7 +20,7 @@ Para uma caixa geral, peça o encaminhamento à área em vez de fazer as duas pe
 
 **D0, se o canal de pedidos por e-mail estiver confirmado**
 
-> Olá, [nome]. Sou o assistente virtual da Lecabe e trabalho com [responsável]. Vi que vocês recebem pedidos por e-mail. Quando o cliente usa um código diferente do cadastro, como a equipe confere o item?
+> Olá, [nome]. Sou o assistente virtual da Lecabe. Vi que vocês recebem pedidos por e-mail. Quando o cliente usa um código diferente do cadastro, como a equipe confere o item?
 >
 > Podemos mostrar um exemplo com dois pedidos fictícios, deixando só as divergências para a equipe revisar. Se preferir encerrar o contato, é só avisar.
 
@@ -35,7 +35,7 @@ Identifique o remetente e inclua a opção de saída em cada mensagem. Se promet
 - **“Não temos verba.”** Encerre sem insistir. Se pedirem uma alternativa menor, limite o escopo a uma etapa e um indicador, sem assumir preço nem prometer gratuidade.
 - **“Já automatizamos isso.”** Registre a hipótese refutada. Havendo abertura, pergunte se há uma exceção que ainda toma tempo. Evite oferecer novamente a mesma solução.
 - **“Tem algum caso parecido?”** Use apenas referências aprovadas. Se não houver, ofereça um exemplo explicitamente fictício.
-- **“Quero conversar.”** Respeite as preferências de horário do interlocutor e consulte a agenda. Não condicione o convite a um questionário sobre orçamento.
+- **“Quero conversar.”** Transfira o atendimento imediatamente. A rotina de conversa oferece o primeiro horário verificado que respeite as preferências do cliente. Não condicione o convite a um questionário sobre orçamento.
 
 Após confirmar o evento, associe o ID ao negócio e envie ao consultor um resumo privado com fato, frase do cliente, hipótese pendente, papel de quem participará, indicador a levantar e teste proposto. Se o registro no CRM falhar, tente novamente apenas esse registro. Nunca crie um segundo convite para corrigir o CRM.
 

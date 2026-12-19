@@ -1,4 +1,4 @@
-# Rotina pelo PlugWay · 0.6.0
+# Rotina pelo PlugWay · 0.6.1
 
 Use uma única instalação de Lecabe SDR. O agendador da sua IA dispara um ciclo por vez e injeta a configuração privada. O PlugWay fornece as instruções e as ferramentas pelo MCP. A rotina de pesquisa funciona sem terminal, GitHub, download ou memória da conversa.
 
@@ -9,7 +9,7 @@ Substitua os campos entre colchetes. Aponte para uma planilha privada já prepar
 ```text
 Execute um ciclo de pesquisa B2B da campanha [ID] em [CIDADE/UF], com o estado privado [ID DA PLANILHA OU CRM]. Use apenas o MCP PlugWay. Autorizo ler e registrar a pesquisa nesse destino. Sem mensagens, convites ou alterações fora dessa campanha.
 Use como runId o ID original do disparo fornecido pelo agendador. Se não houver, combine o ID da campanha com a data e a hora previstas para o disparo em ISO 8601 com fuso. Nunca use um ID fixo para todas as execuções. Se o agendador não fornecer nenhum desses dados, devolva CONFIGURACAO_PENDENTE e informe o campo ausente.
-Use search_skills com query "lecabe-sdr" e limit 20. Selecione a correspondência exata de nome lecabe-sdr e origem Lecabe-Tech-Company/lecabe-sdr. Use read_skill com skillId e revisionId retornados. Leia references/rotina.md, references/estado.md, references/pesquisa.md e references/vendas.md com os mesmos IDs. Siga o fluxo de pesquisa da versão 0.6.0. Se faltar acesso, referência, configuração ou histórico esperado, pare com o motivo.
+Use search_skills com query "lecabe-sdr" e limit 20. Selecione a correspondência exata de nome lecabe-sdr e origem Lecabe-Tech-Company/lecabe-sdr. Use read_skill com skillId e revisionId retornados. Leia references/rotina.md, references/estado.md, references/pesquisa.md e references/vendas.md com os mesmos IDs. Siga o fluxo de pesquisa da versão 0.6.1. Se faltar acesso, referência, configuração ou histórico esperado, pare com o motivo.
 Retome o trabalho pendente. Priorize 1 a 50 pessoas e aceite até 499 com evidência. Limites por ciclo de 8 rodadas, 10 novas empresas e 32 chamadas ao Exa no total. Após duas descobertas sem novos, mude a busca. Grave e confira cada rodada. Devolva resumo com fontes, pendências e próxima ação. Nunca programe outra execução por conta própria.
 ```
 
@@ -19,7 +19,7 @@ Para vários municípios, substitua a região do prompt pela lista exata e use a
 
 ```json
 {
-  "version": "0.6.0",
+  "version": "0.6.1",
   "campaignId": "",
   "runId": "",
   "mode": "pesquisa",

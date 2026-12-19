@@ -1,10 +1,10 @@
-# Lecabe SDR • 0.6.0
+# Lecabe SDR • 0.6.1
 
 Duas skills para prospecção regional de pequenas empresas e preparação de reuniões de consultoria em automação.
 
 [Plugins e skills de referência](REFERENCIAS.md)
 
-## Versão 0.6.0 · Duas rotinas no PlugWay
+## Versão 0.6.1 · Duas rotinas no PlugWay
 
 | Skill | Quando usar | Configuração |
 |---|---|---|
@@ -13,18 +13,22 @@ Duas skills para prospecção regional de pequenas empresas e preparação de re
 
 Importe a raiz para obter as duas ou escolha a pasta de uma única skill. A primeira resposta pausa a cadência da prospecção. No [histórico privado](skills/lecabe-conversa/references/estado.md), registre a transferência antes de qualquer resposta automática. As credenciais e o estado das conversas ficam fora do pacote. Não há serviço em segundo plano neste repositório.
 
+### Conversa na versão 0.6.1
+
+O agente fala em primeira pessoa pela Lecabe. Escuta a dúvida, aprofunda só o que ajuda e oferece o primeiro horário real quando percebe intenção de avançar. Se o cliente seguir em outro assunto, o agente acompanha sem repetir o convite. O modelo de configuração permite agendamento no mesmo dia com antecedência mínima de zero minutos. A configuração privada aprovada continua valendo. Confira [as regras de conversa](skills/lecabe-conversa/references/escrita.md) e [os diálogos](skills/lecabe-conversa/references/dialogos.md).
+
 ### Configurar a conversa
 
 Use o prompt de atendimento com uma conexão PlugWay que tenha acesso à revisão lecabe-conversa. Habilite apenas os canais desejados, Google Calendar para horários e o armazenamento autorizado. Comece em simulação e depois revise respostas com leitura permitida. Ações externas exigem autorização e reserva transacional. Se houver apenas uma planilha, mantenha a revisão humana. A rotina de conversa não inicia contatos frios.
 
-[Pesquisa de escrita e atendimento](skills/lecabe-conversa/references/pesquisa.md) · [Exemplos](skills/lecabe-conversa/references/dialogos.md) · [26 cenários de validação](skills/lecabe-conversa/references/avaliacao.md)
+[Pesquisa de escrita e atendimento](skills/lecabe-conversa/references/pesquisa.md) · [Exemplos](skills/lecabe-conversa/references/dialogos.md) · [34 cenários de validação](skills/lecabe-conversa/references/avaliacao.md)
 
 ### Configurar a prospecção
 
-1. Importe **https://github.com/Lecabe-Tech-Company/lecabe-sdr** no PlugWay, publique as duas skills e habilite cada uma na credencial de sua rotina. Se já usa a pesquisa com versão fixada, atualize o prompt para a versão 0.6.0 junto com a revisão liberada. A atualização do GitHub não altera automaticamente a revisão liberada.
+1. Importe **https://github.com/Lecabe-Tech-Company/lecabe-sdr** no PlugWay, publique as duas skills e habilite cada uma na credencial de sua rotina. Se já usa a pesquisa com versão fixada, atualize o prompt para a versão 0.6.1 junto com a revisão liberada. A atualização do GitHub não altera automaticamente a revisão liberada.
 2. Habilite Exa e um destino privado com leitura e escrita. Prepare [o histórico da campanha](skills/lecabe-sdr/references/estado.md) no Google Sheets ou CRM. Desative sobreposição de execuções.
 3. Copie [o prompt de agendamento](skills/lecabe-sdr/references/rotina.md#prompt-para-colar-no-agendador), informe campanha, região e destino privado. Garanta que o agendador forneça o ID ou horário previsto de cada disparo. Defina a frequência no seu agendador. Comece em simulação antes de autorizar gravação.
-4. Confira pelo MCP que search_skills retorna a origem esperada e read_skill mostra a versão 0.6.0. Com os mesmos skillId e revisionId, leia references/rotina.md, references/estado.md, references/pesquisa.md e references/vendas.md. O roteiro de pesquisa não autoriza envio nem agenda reuniões.
+4. Confira pelo MCP que search_skills retorna a origem esperada e read_skill mostra a versão 0.6.1. Com os mesmos skillId e revisionId, leia references/rotina.md, references/estado.md, references/pesquisa.md e references/vendas.md. O roteiro de pesquisa não autoriza envio nem agenda reuniões.
 
 Todas as instruções operacionais ficam dentro da skill. O agente pode ler os exemplos e o código opcional em Markdown. Os arquivos originais acompanham o ZIP. A rotina não depende de terminal nem de acesso ao GitHub. Histórico, permissões e agendamento ficam fora do repositório.
 
