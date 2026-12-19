@@ -80,3 +80,18 @@ Exemplo de lote com uma pista. Substitua id, nome e URL. O domínio abaixo é fi
   "deferred": [{"name": "Oficina fictícia", "site": "https://example.org/contato"}]
 }
 ```
+
+## Recuperação na versão 0.4.0
+
+Após duas descobertas concluídas sem empresa nova, status informa recovery. Na próxima tarefa de descoberta, use os parâmetros exa devolvidos por next. A orientação muda conforme o maior número de ocorrências nas duas buscas. Conferências individuais e falhas técnicas ficam fora da contagem.
+
+| Motivo | Próxima ação |
+|---|---|
+| duplicates | Trocar a origem e conferir associados e fornecedores antes de enriquecer os cadastros. |
+| missingContact | Localizar a página institucional de contato e avaliar a finalidade comercial do canal. |
+| headcount | Consultar fontes sobre a equipe da empresa inteira. Manter em revisão os intervalos que incluam 500. |
+| region | Confirmar a presença física no município selecionado. |
+| mixed | Se houver empate, confirmar as lacunas em uma segunda fonte. |
+| discovery | Se não houver causa dominante registrada, variar termos de produto e serviço sem ampliar a região. |
+
+O histórico conserva a chave de cobertura inicial mesmo ao adaptar o texto enviado ao Exa. A variação de texto não libera uma busca em espera. Para retomar uma campanha antiga, continue usando o mesmo estado e finalize o ID pendente. Não apague o arquivo nem inicialize uma campanha substituta.

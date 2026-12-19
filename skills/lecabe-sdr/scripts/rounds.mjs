@@ -3,7 +3,7 @@ import { pathToFileURL } from 'node:url';
 import { randomUUID } from 'node:crypto';
 import { configure, qualify, host } from './sdr.mjs';
 
-import { enqueue, pickReview, coverage, rank } from './research.mjs';
+import { enqueue, pickReview, coverage, rank, recovery } from './research.mjs';
 
 const topics = ['usinagem e ferramentaria','administração de condomínios','segurança do trabalho',
   'laboratório de calibração','distribuidora de alimentos','instalação e manutenção de ar condicionado',
@@ -81,10 +81,13 @@ export function next(input,state,now=Date.now()) {
     (state.dry>=2 ? recent.reduce((n,h)=>n+Number(h.source===t.source)*4+Number(h.topic===t.topic)*2,0):0);
   ready.sort((a,b)=>cost(a)-cost(b)||due(a)-due(b));
   const t=ready[0];
-  state.pending={...t,id:randomUUID(),scope,number:state.history.length+1,
+  const fallback=recovery(state);
+  // Keep the original key for cooldowns even when the wording changes.
+  const query=fallback?.terms ? [t.query,fallback.terms].join(' ') : t.query;
+  state.pending={...t,query,recovery:fallback,id:randomUUID(),scope,number:state.history.length+1,
     strategy:state.dry>=2?'pivot':'explore',remaining:ready.length-1,
-    exa:{query:t.query,objective:'Verificar empresas locais com operação em '+t.city+
-      ', priorizar até '+configure(input).priorityMax+' pessoas. Abrir site institucional e verificar porte da empresa inteira abaixo de 500. Distinguir fato de hipótese.',numResults:10}};
+    exa:{query,objective:'Verificar empresas locais com operação em '+t.city+
+      ', priorizar até '+configure(input).priorityMax+' pessoas. Abrir site institucional e verificar porte da empresa inteira abaixo de 500. Distinguir fato de hipótese.'+(fallback?' '+fallback.guidance:''),numResults:10}};
   return state.pending;
 }
 
@@ -94,7 +97,7 @@ export function record(input,state,batch,now=Date.now()) {
     throw Error('Rodada incorreta, concluída ou campanha alterada.');
   const {key,id,topic,city,source,query}=task;
   const checking=task.strategy==='verify';
-  const row={key,id,topic,city,source,query,at:now,strategy:task.strategy};
+  const row={key,id,topic,city,source,query,at:now,strategy:task.strategy,recovery:task.recovery?.reason??null};
   if(batch.error) {
     if(checking) {
       const item=state.queue.find(x=>x.key===key);
@@ -158,7 +161,7 @@ function main() {
     if(action==='seed'){seed(state,read(source));output={identities:state.seen.length};}
     if(action==='next') output=next(cfg,state);
     if(action==='record') output=record(cfg,state,read(source));
-    if(action==='status') output={...coverage(state),finished:state.history.length,dry:state.dry,errors:state.errors,
+    if(action==='status') output={...coverage(state),recovery:recovery(state),finished:state.history.length,dry:state.dry,errors:state.errors,
       pending:state.pending,totalQueries:matrix(cfg).length,recent:state.history.slice(-3)};
     if(action!=='status'){
       const tmp=file+'.'+randomUUID()+'.tmp';

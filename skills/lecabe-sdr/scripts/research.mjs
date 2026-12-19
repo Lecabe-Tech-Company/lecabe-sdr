@@ -77,3 +77,34 @@ export function coverage(state) {
   }
   return {deferred:state.queue?.length??0,bySource:[...groups.values()]};
 }
+
+// Compare completed discovery searches only. A temporary provider failure or
+// an individual company check does not indicate market exhaustion.
+export function recovery(state) {
+  if(state.dry<2) return null;
+  const recent=state.history.filter(h=>h.status==='done' && h.strategy!=='verify').slice(-2);
+  if(recent.length!==2 || recent.some(h=>h.added?.length)) return null;
+  const counts={duplicates:0,missingContact:0,headcount:0,region:0};
+  for(const row of recent) {
+    counts.duplicates+=row.duplicates?.length??0;
+    counts.missingContact+=row.missingContact?.length??0;
+    for(const [,reason] of row.review??[]) {
+      if(reason==='duplicate') counts.duplicates++;
+      if(['size_source','size_uncertain'].includes(reason)) counts.headcount++;
+    }
+    counts.region+=(row.excluded??[]).filter(([,reason])=>reason==='region').length;
+  }
+  const most=Math.max(...Object.values(counts));
+  const causes=Object.keys(counts).filter(k=>counts[k]===most);
+  const reason=most===0?'discovery':causes.length>1?'mixed':causes[0];
+  const tactics={
+    duplicates:['fornecedores locais associados','Busque fornecedores e associados ainda não registrados. Confira domínio e raiz do CNPJ antes de enriquecer.'],
+    missingContact:['"fale conosco" comercial','Priorize páginas institucionais com canal comercial. Registre a URL e a finalidade. Não deduza endereços.'],
+    headcount:['"colaboradores" equipe','Busque o tamanho da empresa inteira em fonte datada. Sem limite superior abaixo de 500, mantenha em revisão.'],
+    region:['"endereço" sede','Comprove a operação no município. Entregar para a cidade não comprova presença local.'],
+    mixed:['"quem somos" contato','Separe os motivos identificados e confirme cada lacuna com uma segunda fonte.'],
+    discovery:['','Varie o vocabulário da atividade. Busque o serviço ou o produto oferecido dentro da região autorizada.']
+  };
+  const [terms,guidance]=tactics[reason];
+  return {reason,counts,terms,guidance};
+}
