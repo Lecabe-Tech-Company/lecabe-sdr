@@ -95,3 +95,14 @@ Após duas descobertas concluídas sem empresa nova, status informa recovery. Na
 | discovery | Se não houver causa dominante registrada, variar termos de produto e serviço sem ampliar a região. |
 
 O histórico conserva a chave de cobertura inicial mesmo ao adaptar o texto enviado ao Exa. A variação de texto não libera uma busca em espera. Para retomar uma campanha antiga, continue usando o mesmo estado e finalize o ID pendente. Não apague o arquivo nem inicialize uma campanha substituta.
+
+## Retomada via MCP
+
+1. Use list_mcp_tools para localizar a conexão autorizada do CRM ou planilha. Confira o esquema da ferramenta antes de chamar call_mcp_tool. Se a leitura falhar, preserve a campanha e reporte a falha. Uma falha de leitura não significa que o histórico está vazio.
+2. Recupere o ID da campanha, o território, os setores, a última rodada, uma eventual tarefa aberta, as pistas, os bloqueios e as conversas ativas. Reabra a tarefa pendente pelo mesmo ID. Sem tarefa pendente, considere as duas últimas descobertas concluídas para a mudança de estratégia.
+3. Antes de reservar uma pista e antes de qualquer contato autorizado, verifique domínio, raiz do CNPJ e nome normalizado no município. Em caso de homônimo, suspenda a ficha para revisão. Para uma oposição institucional, retire a empresa da fila em todas as campanhas autorizadas. Registre a oposição individual no controle de pessoas. Pause conversas em andamento até o CRM confirmar a liberação.
+4. Grave o resultado pelo ID da rodada e confirme a leitura do registro antes de avançar. Se a gravação ficar incerta, reconcilie esse ID. Não crie uma segunda rodada para compensar a falha. Sem reserva atômica, use somente um executor.
+
+### Estado local a partir da versão 0.4.1
+
+O campo suppressed indica oposição da empresa. Os comandos seed e record preservam as chaves em suppressedKeys no estado privado da campanha. O campo activeConversation vale para o lote atual e precisa ser atualizado pelo CRM em cada rodada. O histórico anterior continua válido. Importe as oposições históricas com seed antes de retomar uma campanha antiga, pois versões anteriores não guardavam as chaves das empresas excluídas. Mantenha a lista global no CRM e não publique o arquivo de estado.

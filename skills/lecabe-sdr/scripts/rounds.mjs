@@ -28,15 +28,27 @@ function identities(c) {
   const keys=[];
   if(host(c.site)) keys.push('domain:'+host(c.site));
   if(typeof c.cnpjRoot==='string' && /^[0-9A-Z]{8}$/.test(c.cnpjRoot)) keys.push('root:'+c.cnpjRoot);
-  if(typeof c.name==='string' && typeof c.city==='string') keys.push('name:'+clean(c.name)+'@'+clean(c.city));
+  if(typeof c.name==='string' && c.name.trim() && typeof c.city==='string' && c.city.trim()) keys.push('name:'+clean(c.name)+'@'+clean(c.city));
   return keys;
+}
+// Keep account opt-outs separate from sales history and temporary conversations.
+function exclusions(state,records) {
+  const blocked=new Set(state.suppressedKeys??[]);
+  for(const c of records) if(c.suppressed) identities(c).forEach(id=>blocked.add(id));
+  const matches=c=>identities(c).some(id=>blocked.has(id));
+  // Remember alternate domains on a confirmed domain or CNPJ match only.
+  const confirmed=records.filter(c=>identities(c).some(id=>!id.startsWith('name:') && blocked.has(id)));
+  for(const c of confirmed) identities(c).forEach(id=>blocked.add(id));
+  return {keys:[...blocked],matches};
 }
 export function seed(state, records) {
   if(!Array.isArray(records)) throw Error('Histórico deve ser uma lista.');
   const known=new Set([...state.seen,...records.flatMap(identities)]);
+  const blocked=exclusions(state,records);
+  state.suppressedKeys=blocked.keys;
   state.seen=[...known];
-  state.queue=(state.queue??[]).filter(item=>!known.has('domain:'+host(item.site)));
-  if(state.pending?.strategy==='verify' && known.has('domain:'+host(state.pending.site))) state.pending=null;
+  state.queue=(state.queue??[]).filter(item=>!blocked.matches(item) && !known.has('domain:'+host(item.site)));
+  if(state.pending?.strategy==='verify' && (blocked.matches(state.pending)||known.has('domain:'+host(state.pending.site)))) state.pending=null;
 }
 export function matrix(input) {
   const cfg=configure(input);
@@ -118,7 +130,9 @@ export function record(input,state,batch,now=Date.now()) {
       throw Error('Confira o domínio reservado ou informe o motivo para descartar a pista.');
     row.disposition=batch.companies.length?'checked':batch.disposition;
   }
-  const result=qualify({...input,cities:[city]},batch.companies);
+  const blocked=exclusions(state,batch.companies);
+  const companies=batch.companies.map(c=>blocked.matches(c)?{...c,suppressed:true}:c);
+  const result=qualify({...input,cities:[city]},companies);
   const known=new Set(state.seen);
   const added=[],duplicates=[],unreachable=[];
   const ranked=group=>group.map(c=>({...c,research:rank(c,now)}))
@@ -132,7 +146,8 @@ export function record(input,state,batch,now=Date.now()) {
     ids.forEach(x=>known.add(x));
     added.push(c);
   }
-  const queue=enqueue(task,batch,state,known,now);
+  const queue=enqueue(task,{...batch,companies},state,known,now).filter(c=>!blocked.matches(c));
+  state.suppressedKeys=blocked.keys;
   row.deferred=queue.filter(t=>t.origin===task.id).length;
   state.queue=queue;
   state.seen=[...known];

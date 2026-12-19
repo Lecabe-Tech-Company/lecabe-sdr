@@ -18,11 +18,15 @@ Converter conversas com gestores em reuniões realizadas com o consultor. Vender
 
 Na primeira configuração, pedir a região. Usar os municípios selecionados, sem inferir cidade pelo histórico. Para raio, pesquisar municípios abrangidos e validar cada endereço e distância com fonte apropriada antes de qualificar. Manter casos incertos em revisão. O utilitário local confere apenas a lista de municípios.
 
+Use o PlugWay como conexão MCP. Para consultar ou atualizar um projeto no GitHub, descubra o conector GitHub autorizado, confira o repositório e a branch e valide o commit devolvido. Atualizar o código no GitHub e publicar uma revisão no catálogo do PlugWay são operações separadas. Só execute a operação pedida. Não solicite login no painel para usar um MCP conectado.
+
 ## Prospecção contínua
 
 Em cada execução, recuperar o histórico antes de pesquisar. Ler [references/rodadas.md](references/rodadas.md) para comandos, estrutura do lote e alternativas de pesquisa. Se a skill veio via PlugWay, usar read_skill com a mesma revisionId para ler a referência. Com terminal, extrair o pacote completo e usar scripts/rounds.mjs next e record na pasta da skill. O comando plan é apenas uma prévia estática. Guardar dados fora da instalação. O utilitário não envia nada.
 
 Sem terminal, manter o mesmo controle em CRM ou planilha privada autorizada via PlugWay. Persistir campanha, município, setor, fonte, expressão, data, URLs, estado da rodada, domínios e raízes CNPJ, contagens de novos, repetidos, descartados, pendentes e próxima tentativa. Sem gravação autorizada, gerar um resumo de retomada na conversa e declarar que não há persistência entre sessões. Nunca recriar o histórico em branco para cumprir meta.
+
+Antes de retomar, confira oposições e conversas em aberto no CRM. Uma oposição registrada para a empresa acompanha as próximas rodadas e remove pistas pendentes. Para contatos individuais, use a lista privada por pessoa. Não conte oposições como duplicatas nem como oportunidades. Consulte [a retomada via MCP](references/rodadas.md#retomada-via-mcp) para trabalhar sem terminal.
 
 Antes de buscar, consultar [references/vendas.md](references/vendas.md) para definir a hipótese por segmento e o papel do comprador. Usar padrões de clientes conquistados somente quando houver dados autorizados. Não exigir sinais de compra para incluir uma empresa. Pesquisar a equipe responsável depois de validar a conta.
 

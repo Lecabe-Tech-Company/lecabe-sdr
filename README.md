@@ -1,8 +1,12 @@
-# Lecabe SDR • 0.4.0
+# Lecabe SDR • 0.4.1
 
 Skill para prospecção regional de pequenas empresas e preparação de reuniões de consultoria em automação.
 
 [Plugins e skills de referência](REFERENCIAS.md)
+
+## Versão 0.4.1
+
+O agente retoma a pesquisa [via MCP](skills/lecabe-sdr/references/rodadas.md#retomada-via-mcp) e distingue atualização do GitHub de publicação no catálogo. No modo local, a oposição de uma empresa persiste entre rodadas da mesma campanha e retira pistas da fila. Antes de retomar campanhas antigas, importe com seed os bloqueios do CRM marcados com suppressed. Continue consultando o CRM para bloqueios globais e conversas ativas.
 
 ## PlugWay
 
@@ -16,7 +20,7 @@ Em Skills, cole **https://github.com/Lecabe-Tech-Company/lecabe-sdr** em Importa
 
 Os scripts usam Node.js 20 ou mais recente sem dependências. A partir de skills/lecabe-sdr, use scripts/rounds.mjs com um arquivo de estado persistente por campanha. Sem terminal, o agente precisa de um registro persistente autorizado para manter continuidade. A skill exige um executor ou agendador externo para atuar continuamente. Não grava contatos neste repositório e não envia mensagens por conta própria.
 
-## Novidades da versão 0.4.0
+## Histórico da versão 0.4.0
 
 Depois de duas buscas sem empresas novas, o agente analisa os motivos registrados e ajusta a consulta. O campo recovery indica qual foi o motivo predominante e como conduzir a próxima pesquisa. A região, o limite de porte e a data de retorno de cada combinação continuam valendo.
 
